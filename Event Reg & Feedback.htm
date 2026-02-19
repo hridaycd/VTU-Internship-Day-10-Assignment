@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Technical Event Registration & Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 25px 35px 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1f3b57;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        fieldset {
+            border: 1px solid #d0d7e2;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            padding: 15px 20px 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #1f3b57;
+            padding: 0 8px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            flex: 1 1 250px;
+            min-width: 220px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        input[type="month"],
+        input[type="datetime-local"],
+        input[type="week"],
+        input[type="number"],
+        input[type="color"],
+        input[type="search"],
+        input[type="url"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 7px 9px;
+            border: 1px solid #c5cedb;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        .hint {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .inline-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+        }
+
+        .inline-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        input[type="submit"],
+        input[type="reset"],
+        button[type="button"] {
+            padding: 8px 18px;
+            border-radius: 4px;
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        input[type="submit"] {
+            background-color: #1f7a8c;
+            color: #fff;
+        }
+
+        input[type="reset"] {
+            background-color: #f0f2f7;
+            color: #333;
+            border: 1px solid #c5cedb;
+        }
+
+        button[type="button"] {
+            background-color: #e0f4ff;
+            color: #1f3b57;
+            border: 1px solid #9dc7e6;
+        }
+
+        .section-note {
+            font-size: 0.82rem;
+            color: #555;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Online Technical Event Registration & Feedback</h1>
+    <p class="subtitle">Single-page registration form for college technical events</p>
+
+    <form action="submit_registration.php"
+          method="POST"
+          autocomplete="on"
+          target="_self">
+
+        <!-- Hidden Registration ID -->
+        <input type="hidden" id="registrationId" name="registrationId" value="REG2026-0001">
+
+        <!-- Section 1: Participant Basic Details -->
+        <fieldset>
+            <legend>Section 1: Participant Basic Details</legend>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required
+                           placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required
+                           placeholder="example@college.edu">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone"
+                           required
+                           pattern="[0-9]{10}"
+                           placeholder="10-digit phone number">
+                    <div class="hint">Format: 10 digits (e.g., 9876543210)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dateOfBirth"
+                           required
+                           min="1980-01-01"
+                           max="2010-12-31">
+                    <div class="hint">Allowed between 01-01-1980 and 31-12-2010</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="preferredTime">Preferred Contact Time *</label>
+                    <input type="time" id="preferredTime" name="preferredContactTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentIdCard">Upload Student ID Card *</label>
+                    <input type="file" id="studentIdCard" name="studentIdCard" required>
+                    <div class="hint">Accepted formats: image or PDF (as per instructions)</div>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Section 2: Event Selection -->
+        <fieldset>
+            <legend>Section 2: Event Selection</legend>
+
+            <div class="form-group">
+                <label>Select Event Category *</label>
+                <div class="inline-options">
+                    <label for="catWeb">
+                        <input type="radio" id="catWeb" name="eventCategory" value="Web Development" required>
+                        Web Development
+                    </label>
+                    <label for="catAI">
+                        <input type="radio" id="catAI" name="eventCategory" value="AI & ML">
+                        AI & ML
+                    </label>
+                    <label for="catCyber">
+                        <input type="radio" id="catCyber" name="eventCategory" value="Cyber Security">
+                        Cyber Security
+                    </label>
+                    <label for="catCloud">
+                        <input type="radio" id="catCloud" name="eventCategory" value="Cloud Computing">
+                        Cloud Computing
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Select Workshops Interested In *</label>
+                <div class="inline-options">
+                    <label for="wsHtmlCss">
+                        <input type="checkbox" id="wsHtmlCss" name="workshops[]" value="HTML & CSS" required>
+                        HTML & CSS
+                    </label>
+                    <label for="wsJs">
+                        <input type="checkbox" id="wsJs" name="workshops[]" value="JavaScript">
+                        JavaScript
+                    </label>
+                    <label for="wsPython">
+                        <input type="checkbox" id="wsPython" name="workshops[]" value="Python Programming">
+                        Python Programming
+                    </label>
+                    <label for="wsDS">
+                        <input type="checkbox" id="wsDS" name="workshops[]" value="Data Science">
+                        Data Science
+                    </label>
+                    <label for="wsEthical">
+                        <input type="checkbox" id="wsEthical" name="workshops[]" value="Ethical Hacking">
+                        Ethical Hacking
+                    </label>
+                </div>
+                <div class="hint">Select at least one workshop.</div>
+            </div>
+        </fieldset>
+
+        <!-- Section 3: Schedule & Availability -->
+        <fieldset>
+            <legend>Section 3: Schedule & Availability</legend>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="preferredMonth">Preferred Month *</label>
+                    <input type="month" id="preferredMonth" name="preferredMonth" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="preferredDateTime">Preferred Date & Time *</label>
+                    <input type="datetime-local" id="preferredDateTime" name="preferredDateTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="weekAvailability">Week Availability *</label>
+                    <input type="week" id="weekAvailability" name="weekAvailability" required>
+                    <div class="hint">Select the week you are generally available.</div>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Section 4: Experience & Preferences -->
+        <fieldset>
+            <legend>Section 4: Experience & Preferences</legend>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="yearsExperience">Years of Experience (in related field) *</label>
+                    <input type="number" id="yearsExperience" name="yearsExperience"
+                           min="0" max="10" required
+                           placeholder="0–10">
+                    <div class="hint">Enter a value between 0 and 10.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="skillLevel">Skill Confidence Level (0–10)</label>
+                    <input type="range" id="skillLevel" name="skillConfidenceLevel"
+                           min="0" max="10" value="5">
+                    <div class="hint">Drag to indicate your confidence.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="themeColor">Favorite Theme Color</label>
+                    <input type="color" id="themeColor" name="favoriteThemeColor" value="#1f7a8c">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="searchTopics">Search Event Topics</label>
+                <input type="search" id="searchTopics" name="searchEventTopics"
+                       placeholder="Search topics such as React, NLP, DevOps...">
+            </div>
+        </fieldset>
+
+        <!-- Section 5: Additional Information -->
+        <fieldset>
+            <legend>Section 5: Additional Information & Feedback</legend>
+
+            <div class="form-group">
+                <label for="feedback">Short Feedback / Message *</label>
+                <textarea id="feedback" name="feedbackMessage" required
+                          placeholder="Share your expectations, suggestions, or comments about the event."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="resume">Upload Resume *</label>
+                    <input type="file" id="resume" name="resumeFile" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolio">Portfolio Link (URL – optional)</label>
+                    <input type="url" id="portfolio" name="portfolioUrl"
+                           placeholder="https://your-portfolio.com">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Section 6: Payment Section -->
+        <fieldset>
+            <legend>Section 6: Payment & Submission</legend>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ticketQuantity">Quantity of Tickets (1–5) *</label>
+                    <input type="number" id="ticketQuantity" name="ticketQuantity"
+                           min="1" max="5" required value="1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Submit Using Image Button</label>
+                <!-- Replace "submit-image.png" with any local image path as needed -->
+                <input type="image"
+                       src="submit-image.png"
+                       alt="Image Submit Button"
+                       name="imageSubmit"
+                       width="120"
+                       height="40">
+                <div class="hint">This is an image submit button.</div>
+            </div>
+
+            <div class="buttons">
+                <input type="submit" value="Submit Registration">
+                <input type="reset" value="Reset Form">
+                <button type="button"
+                        onclick="alert('Button clicked! This could show payment info or instructions.');">
+                    Show Payment Info
+                </button>
+            </div>
+
+            <div class="section-note">
+                By submitting, you confirm that the above details are accurate to the best of your knowledge.
+            </div>
+        </fieldset>
+    </form>
+</div>
+</body>
+</html>
